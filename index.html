@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gargantua GLSL — Relativistic Black Hole Raytracer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <canvas id="bh-canvas" aria-label="Simulación relativista de agujero negro en WebGL2"></canvas>
+
+  <!-- HUD Superior -->
+  <header class="hud-top">
+    <div class="hud-card brand">
+      <span class="singularity-dot" aria-hidden="true"></span>
+      <div>
+        <h1>GARGANTUA GLSL</h1>
+        <p>Raytracer Relativista · Schwarzschild + HDR Bloom</p>
+      </div>
+    </div>
+
+    <div class="hud-card telemetry">
+      <div class="metric">
+        <span>Distancia r</span>
+        <strong id="stat-dist">13.5 Rs</strong>
+      </div>
+      <div class="metric">
+        <span>Inclinación</span>
+        <strong id="stat-incl">9.2°</strong>
+      </div>
+      <div class="metric">
+        <span>FPS</span>
+        <strong id="stat-fps">60</strong>
+      </div>
+    </div>
+  </header>
+
+  <!-- Presets Cinemáticos -->
+  <div class="hud-card presets-bar" role="group" aria-label="Vistas cinemáticas">
+    <button type="button" class="preset-btn active" data-preset="interstellar">Vista Interstellar</button>
+    <button type="button" class="preset-btn" data-preset="horizon">Borde del Horizonte</button>
+    <button type="button" class="preset-btn" data-preset="polar">Vista Polar</button>
+  </div>
+
+  <!-- Controles relativistas y Bloom -->
+  <aside class="hud-card controls-panel" aria-label="Parámetros relativistas y post-procesado">
+    <label class="ctrl-row">
+      <span>Masa / Radio de Schwarzschild <strong id="val-mass">1.00 Rs</strong></span>
+      <input id="range-mass" type="range" min="0.55" max="1.65" step="0.05" value="1.0" />
+    </label>
+
+    <label class="ctrl-row">
+      <span>Efecto Doppler Relativista <strong id="val-doppler">0.75</strong></span>
+      <input id="range-doppler" type="range" min="0" max="1.4" step="0.05" value="0.75" />
+    </label>
+
+    <label class="ctrl-row">
+      <span>Intensidad Bloom HDR <strong id="val-bloom">0.70</strong></span>
+      <input id="range-bloom" type="range" min="0" max="1.5" step="0.05" value="0.70" />
+    </label>
+
+    <div class="btn-grid">
+      <button id="btn-autorotate" class="hud-btn active" type="button">Órbita: ON</button>
+      <button id="btn-bloom" class="hud-btn active" type="button">Bloom HDR: ON</button>
+      <button id="btn-pause" class="hud-btn" type="button">Pausar (Espacio)</button>
+      <button id="btn-capture" class="hud-btn primary" type="button">Guardar PNG</button>
+    </div>
+
+    <span class="hint-text">Arrastra para orbitar · Rueda para zoom · Espacio para pausar</span>
+  </aside>
+
+  <div id="webgl-error" class="error-overlay hidden"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
